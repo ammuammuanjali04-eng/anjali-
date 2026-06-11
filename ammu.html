@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head><script src="/_sdk/telemetry_sdk.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FOR MY SARAN</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Lora:ital,wght@0,400;0,600;1,400&amp;family=Dancing+Script:wght@400;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { height: 100%; margin: 0; overflow: hidden; }
+    * { box-sizing: border-box; }
+
+    :root {
+      --bg-primary: #1a0a2e;
+      --surface: rgba(255, 255, 255, 0.08);
+      --text-color: #f8e8ff;
+      --accent: #ff6b9d;
+      --accent-secondary: #c084fc;
+    }
+
+    body {
+      font-family: 'Lora', serif;
+      background: var(--bg-primary);
+      color: var(--text-color);
+    }
+
+    .page {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      pointer-events: none;
+      overflow-y: auto;
+    }
+
+    .page.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+    }
+
+    .gradient-bg {
+      background: radial-gradient(ellipse at 30% 20%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+                  radial-gradient(ellipse at 70% 80%, rgba(236, 72, 153, 0.12) 0%, transparent 50%),
+                  radial-gradient(ellipse at 50% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 70%),
+                  var(--bg-primary);
+    }
+
+    /* Typewriter */
+    .typewriter { overflow: hidden; white-space: nowrap; border-right: 2px solid var(--accent); animation: blink 0.7s step-end infinite; }
+    @keyframes blink { 50% { border-color: transparent; } }
+
+    /* Floating hearts */
+    .floating-heart {
+      position: absolute;
+      font-size: 1.2rem;
+      animation: floatUp 6s ease-in infinite;
+      opacity: 0;
+    }
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(0) scale(0.5); }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.3; }
+      100% { opacity: 0; transform: translateY(-400px) scale(1.2) rotate(20deg); }
+    }
+
+    /* Heartbeat */
+    .heartbeat { animation: heartbeat 1.2s ease-in-out infinite; }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.15); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.1); }
+      56% { transform: scale(1); }
+    }
+
+    /* Sparkle */
+    .sparkle {
+      position: absolute;
+      width: 4px; height: 4px;
+      background: white;
+      border-radius: 50%;
+      animation: sparkle 2s ease-in-out infinite;
+    }
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Glow pulse */
+    .glow-text {
+      text-shadow: 0 0 20px rgba(255, 107, 157, 0.5), 0 0 40px rgba(255, 107, 157, 0.3), 0 0 80px rgba(255, 107, 157, 0.1);
+    }
+
+    /* Button hover */
+    .btn-romantic {
+      background: linear-gradient(135deg, #ff6b9d, #c084fc);
+      border: none;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      color: white;
+      font-family: 'Lora', serif;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 30px rgba(255, 107, 157, 0.3);
+    }
+    .btn-romantic:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 40px rgba(255, 107, 157, 0.5);
+    }
+
+    /* Confetti */
+    .confetti-piece {
+      position: fixed;
+      width: 10px; height: 10px;
+      animation: confettiFall 3s ease-out forwards;
+    }
+    @keyframes confettiFall {
+      0% { opacity: 1; transform: translateY(-20px) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(600px) rotate(720deg); }
+    }
+
+    /* Ring animation */
+    .ring-bounce { animation: ringBounce 2s ease-in-out infinite; }
+    @keyframes ringBounce {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-15px) rotate(5deg); }
+    }
+
+    /* Butterfly */
+    .butterfly {
+      position: absolute;
+      font-size: 1.5rem;
+      animation: butterfly 8s ease-in-out infinite;
+    }
+    @keyframes butterfly {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(50px, -30px) rotate(10deg); }
+      50% { transform: translate(100px, 10px) rotate(-5deg); }
+      75% { transform: translate(50px, -20px) rotate(8deg); }
+    }
+
+    /* Fade in up */
+    .fade-in-up {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* Music toggle */
+    .music-btn {
+      position: fixed;
+      top: 1rem; right: 1rem;
+      z-index: 100;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50%;
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: var(--text-color);
+      transition: all 0.3s;
+    }
+    .music-btn:hover { background: rgba(255,255,255,0.2); transform: scale(1.1); }
+
+    /* Nav dots */
+    .nav-dots {
+      position: fixed;
+      right: 1.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .nav-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .nav-dot.active { background: var(--accent); transform: scale(1.3); box-shadow: 0 0 10px var(--accent); }
+
+    /* Timeline */
+    .timeline-line {
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent-secondary));
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+    }
+
+    /* Not yet button dodge */
+    .dodge-btn {
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    /* Success overlay */
+    .success-overlay {
+      position: fixed; inset: 0;
+      background: rgba(10, 5, 20, 0.95);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s;
+    }
+    .success-overlay.active { opacity: 1; pointer-events: all; }
+
+    .dancing-script { font-family: 'Dancing Script', cursive; }
+    .playfair { font-family: 'Playfair Display', serif; }
+
+    /* Countdown */
+    .countdown-item {
+      text-align: center;
+      padding: 0.5rem 1rem;
+    }
+    .countdown-number {
+      font-size: 2rem;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      color: var(--accent);
+    }
+
+    @media (max-width: 768px) {
+      .nav-dots { display: none; }
+      .page { padding: 1rem; }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full gradient-bg"><!-- Music Toggle --> <button class="music-btn" id="musicBtn" aria-label="Toggle music"> <i data-lucide="volume-x" id="musicIcon"></i> </button> <!-- Navigation Dots -->
+  <div class="nav-dots" id="navDots">
+   <div class="nav-dot active" data-page="0"></div>
+   <div class="nav-dot" data-page="1"></div>
+   <div class="nav-dot" data-page="2"></div>
+   <div class="nav-dot" data-page="3"></div>
+   <div class="nav-dot" data-page="4"></div>
+  </div><!-- Floating Hearts Container -->
+  <div id="heartsContainer" style="position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden;"></div><!-- PAGE 1: Welcome -->
+  <section class="page active" id="page0">
+   <div class="text-center max-w-2xl mx-auto">
+    <div class="mb-6"><span class="text-6xl heartbeat inline-block">🩵</span>
+    </div>
+    <h1 class="playfair text-4xl md:text-6xl font-bold mb-4 glow-text" id="welcomeTitle"><p>FOR MY SARAN🩵</p></h1>
+    <div class="h-8 mb-8"><span class="typewriter dancing-script text-xl md:text-2xl" id="typewriterText"></span>
+    </div>
+    <p class="text-lg opacity-70 mb-10 leading-relaxed" id="welcomeSubtext">Every story is beautiful, but ours is my favorite. Let me take you on a journey through our moments together...</p><button class="btn-romantic" onclick="goToPage(1)"> Begin Our Story ✨ </button> <!-- Countdown -->
+    <div class="mt-12 glass p-6 inline-flex gap-4 flex-wrap justify-center">
+     <div class="countdown-item">
+      <div class="countdown-number" id="countDays">
+       0
+      </div>
+      <div class="text-xs opacity-60">
+       Days
+      </div>
+     </div>
+     <div class="countdown-item">
+      <div class="countdown-number" id="countHours">
+       0
+      </div>
+      <div class="text-xs opacity-60">
+       Hours
+      </div>
+     </div>
+     <div class="countdown-item">
+      <div class="countdown-number" id="countMins">
+       0
+      </div>
+      <div class="text-xs opacity-60">
+       Minutes
+      </div>
+     </div>
+     <div class="countdown-item">
+      <div class="countdown-number" id="countSecs">
+       0
+      </div>
+      <div class="text-xs opacity-60">
+       Seconds
+      </div>
+     </div>
+     <div class="w-full text-xs opacity-50 mt-2">
+      Together Since Our First Meeting
+     </div>
+    </div>
+   </div><!-- Sparkles -->
+   <div class="sparkle" style="top:10%;left:15%;animation-delay:0s;"></div>
+   <div class="sparkle" style="top:20%;left:80%;animation-delay:0.5s;"></div>
+   <div class="sparkle" style="top:60%;left:10%;animation-delay:1s;"></div>
+   <div class="sparkle" style="top:70%;left:85%;animation-delay:1.5s;"></div>
+   <div class="sparkle" style="top:40%;left:50%;animation-delay:0.8s;"></div>
+  </section><!-- PAGE 2: Our First Meeting -->
+  <section class="page" id="page1">
+   <div class="max-w-3xl mx-auto text-center w-full" style="max-height:100%;overflow-y:auto;padding:2rem 0;">
+    <h2 class="playfair text-3xl md:text-5xl font-bold mb-8 glow-text">Our First Meeting</h2>
+    <div class="relative"><!-- Timeline items -->
+     <div class="space-y-8">
+      <div class="glass p-6 text-left fade-in-up">
+       <div class="dancing-script text-xl text-pink-300 mb-2">
+        The moment I saw you...
+       </div>
+       <p class="opacity-80 leading-relaxed">Naan unna meet pannathu online la thaan.,but naan ange meet panna persons la best one na athu nee thaan🩵.</p>
+      </div>
+      <div class="glass p-6 text-left fade-in-up" style="transition-delay:0.2s;">
+       <div class="dancing-script text-xl text-purple-300 mb-2">
+        Our first conversation...
+       </div>
+       <p class="opacity-80 leading-relaxed"> ellorum common ah 1st pesurathu enna naa intro thaan 😂🫶athayum ne different ah un orginal name sollu apdilam pesunnathu thaan 1st.,</p>
+      </div>
+      <div class="glass p-6 text-left fade-in-up" style="transition-delay:0.4s;">
+       <div class="dancing-script text-xl text-blue-300 mb-2">
+        I knew you were special...
+       </div>
+       <p class="opacity-80 leading-relaxed">Not because of how you looked at me🩵, but because of how you made me feel — like I could be my truest self. You saw me, the real me, and chose to stay.</p>
+      </div>
+     </div>
+    </div><!-- Butterflies -->
+    <div class="butterfly" style="top:10%;left:5%;animation-delay:0s;">
+     🦋
+    </div>
+    <div class="butterfly" style="top:30%;right:5%;animation-delay:2s;">
+     🦋
+    </div>
+    <div class="butterfly" style="bottom:20%;left:15%;animation-delay:4s;">
+     🦋
+    </div><button class="btn-romantic mt-10" onclick="goToPage(2)">Continue Our Journey 🩵→</button>
+   </div>
+  </section><!-- PAGE 3: How You Changed My Life -->
+  <section class="page" id="page2">
+   <div class="max-w-4xl mx-auto text-center w-full" style="max-height:100%;overflow-y:auto;padding:2rem 0;">
+    <h2 class="playfair text-3xl md:text-5xl font-bold mb-8 glow-text">How You Changed My Life🫶</h2>
+    <p class="dancing-script text-xl opacity-70 mb-10">Here are just a few of the million reasons I adore you...</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
+     <div class="glass p-5 text-left fade-in-up hover:scale-105 transition-transform cursor-default"><span class="text-2xl mb-2 block">🌟</span>
+      <h3 class="font-bold mb-1">Your honesty</h3>
+      <p class="text-sm opacity-70">unnoda honest enaku romba pudikum.,athunalaye unkita poi kuda solla varathu and sollavum mudiyathu😂</p>
+     </div>
+     <div class="glass p-5 text-left fade-in-up hover:scale-105 transition-transform cursor-default" style="transition-delay:0.1s;"><span class="text-2xl mb-2 block">💫</span>
+      <h3 class="font-bold mb-1">Your Angry</h3>
+      <p class="text-sm opacity-70">ne kovam padum pothu konjam bayama thaan irukum ana avalo serious la aga matten jolly ah rasipen😁,.ana ne irritate paannum pothum enna hurt pannum pothum romba kovam AND kastam aguthu😒</p>
+     </div>
+     <div class="glass p-5 text-left fade-in-up hover:scale-105 transition-transform cursor-default" style="transition-delay:0.2s;"><span class="text-2xl mb-2 block">🎵</span>
+      <h3 class="font-bold mb-1">Your Singing</h3>
+      <p class="text-sm opacity-70">your voice is the most beautiful sound i have ever heard🥰.</p></div>
+     <div class="glass p-5 text-left fade-in-up hover:scale-105 transition-transform cursor-default" style="transition-delay:0.3s;"><span class="text-2xl mb-2 block">🌹</span>
+      <h3 class="font-bold mb-1">Your Love</h3>
+      <p class="text-sm opacity-70">unnoda love epdi irukum theriyathu but therinchika romba istama irukku🤗💕</p>
+     </div>
+    </div><!-- Love percentage -->
+    <div class="glass p-6 inline-block mb-8">
+     <div class="dancing-script text-lg mb-2">
+      My Love For You
+     </div>
+     <div class="relative w-48 h-4 bg-white/10 rounded-full overflow-hidden mx-auto">
+      <div id="loveBar" class="h-full rounded-full transition-all duration-2000" style="width:0%;background:linear-gradient(90deg,#ff6b9d,#c084fc);"></div>
+     </div>
+     <div class="text-2xl font-bold mt-2 playfair" id="lovePercent">
+      0%
+     </div>
+     <div class="text-xs opacity-50">
+      ∞ and beyond
+     </div>
+    </div><button class="btn-romantic" onclick="goToPage(3)">My Confession 💝</button>
+   </div>
+  </section><!-- PAGE 4: My Confession -->
+  <section class="page" id="page3">
+   <div class="glass p-8 md:p-12 max-w-xl mx-auto text-center">
+    <div class="text-6xl heartbeat mb-6">
+     ❤️
+    </div>
+    <h2 class="dancing-script text-5xl md:text-7xl glow-text mb-6" id="confessionText">I Loveeeeee You🩵😘</h2>
+    <p class="leading-relaxed opacity-80 mb-4" id="confessionParagraph">From the depths of my heart, with every fiber of my being, I love you. You are my sunrise and my sunset, my calm in every storm, my reason to smile every single day.</p>
+    <p class="leading-relaxed opacity-80 mb-8">You are not just my love — you are my home, my best friend, my everything. Every moment with you is a treasure I hold close to my heart.</p><button class="btn-romantic" onclick="goToPage(4)">I Have Something To Ask... 💍</button>
+   </div>
+  </section><!-- PAGE 5: Proposal -->
+  <section class="page" id="page4">
+   <div class="text-center max-w-lg mx-auto">
+    <div class="text-7xl ring-bounce mb-8">
+     💍
+    </div>
+    <h2 class="playfair text-3xl md:text-5xl font-bold glow-text mb-4" id="proposalMessage">Will You Be Mine Forever?</h2>
+    <p class="opacity-70 mb-10 dancing-script text-xl" id="partnerAddress">My Love, this is my heart speaking to yours...</p>
+    <div class="flex gap-4 justify-center items-center flex-wrap"><button class="btn-romantic text-lg px-8 py-4" onclick="sayYes()" id="yesBtn"> YES ❤️ </button> <button class="dodge-btn bg-white/10 backdrop-blur border border-white/20 text-white px-6 py-3 rounded-full cursor-pointer transition-all hover:bg-white/20" id="noBtn" onmouseover="dodgeButton()" onclick="dodgeButton()"> NOT YET 💔 </button>
+    </div>
+   </div>
+  </section><!-- Success Overlay -->
+  <div class="success-overlay" id="successOverlay">
+   <div class="text-7xl heartbeat mb-6">
+    💕
+   </div>
+   <h2 class="playfair text-3xl md:text-5xl font-bold glow-text mb-4 text-center px-4" id="successMsg">You made me the happiest person in the world ❤️</h2>
+   <p class="dancing-script text-2xl opacity-80 mt-4">Forever &amp; Always🩵</p>
+   <div class="mt-8 text-6xl">
+    🫶✨💍💕
+   </div>
+  </div>
+  <script>
+    // ===== CONFIG & SDK =====
+    const defaultConfig = {
+      background_color: '#1a0a2e',
+      surface_color: 'rgba(255, 255, 255, 0.06)',
+      text_color: '#f8e8ff',
+      accent_color: '#ff6b9d',
+      accent_secondary_color: '#c084fc',
+      font_family: 'Lora',
+      font_size: 16,
+      welcome_title: 'A Love Story',
+      partner_name: 'Saran',
+      days_together: '100',
+      typewriter_speed: 'normal',
+      animation_speed: 'normal',
+      heart_speed: 'normal',
+      butterfly_speed: 'normal',
+      confetti_speed: 'normal',
+      proposal_message: 'Will You Be Mine Forever?',
+      success_message: 'You made me the happiest person in the world ❤️'
+    };
+
+    // Speed multipliers for animations
+    const speedMultipliers = {
+      fast: 0.6,
+      normal: 1,
+      slow: 1.5
+    };
+
+    let config = { ...defaultConfig };
+
+    function applyConfig(c) {
+      config = { ...defaultConfig, ...c };
+      document.documentElement.style.setProperty('--bg-primary', config.background_color);
+      document.documentElement.style.setProperty('--surface', config.surface_color);
+      document.documentElement.style.setProperty('--text-color', config.text_color);
+      document.documentElement.style.setProperty('--accent', config.accent_color);
+      document.documentElement.style.setProperty('--accent-secondary', config.accent_secondary_color);
+      document.body.style.color = config.text_color;
+
+      const font = config.font_family || defaultConfig.font_family;
+      const size = config.font_size || defaultConfig.font_size;
+      document.body.style.fontFamily = `${font}, Lora, serif`;
+      document.body.style.fontSize = `${size}px`;
+
+      const titleEl = document.getElementById('welcomeTitle');
+      if (titleEl) titleEl.textContent = config.welcome_title || defaultConfig.welcome_title;
+
+      const proposalEl = document.getElementById('proposalMessage');
+      if (proposalEl) proposalEl.textContent = config.proposal_message || defaultConfig.proposal_message;
+
+      const partnerEl = document.getElementById('partnerAddress');
+      if (partnerEl) partnerEl.textContent = `${config.partner_name || defaultConfig.partner_name}, this is my heart speaking to yours...`;
+
+      const successEl = document.getElementById('successMsg');
+      if (successEl) successEl.textContent = config.success_message || defaultConfig.success_message;
+
+      // Update days together display
+      updateCountdown();
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (c) => applyConfig(c),
+        mapToCapabilities: (c) => ({
+          recolorables: [
+            { get: () => c.background_color || defaultConfig.background_color, set: (v) => { c.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+            { get: () => c.surface_color || defaultConfig.surface_color, set: (v) => { c.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+            { get: () => c.text_color || defaultConfig.text_color, set: (v) => { c.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+            { get: () => c.accent_color || defaultConfig.accent_color, set: (v) => { c.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } },
+            { get: () => c.accent_secondary_color || defaultConfig.accent_secondary_color, set: (v) => { c.accent_secondary_color = v; window.elementSdk.setConfig({ accent_secondary_color: v }); } }
+          ],
+          borderables: [],
+          fontEditable: { get: () => c.font_family || defaultConfig.font_family, set: (v) => { c.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+          fontSizeable: { get: () => c.font_size || defaultConfig.font_size, set: (v) => { c.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+        }),
+        mapToEditPanelValues: (c) => new Map([
+          ['welcome_title', c.welcome_title || defaultConfig.welcome_title],
+          ['partner_name', c.partner_name || defaultConfig.partner_name],
+          ['days_together', c.days_together || defaultConfig.days_together],
+          ['typewriter_speed', c.typewriter_speed || defaultConfig.typewriter_speed],
+          ['animation_speed', c.animation_speed || defaultConfig.animation_speed],
+          ['heart_speed', c.heart_speed || defaultConfig.heart_speed],
+          ['butterfly_speed', c.butterfly_speed || defaultConfig.butterfly_speed],
+          ['confetti_speed', c.confetti_speed || defaultConfig.confetti_speed],
+          ['proposal_message', c.proposal_message || defaultConfig.proposal_message],
+          ['success_message', c.success_message || defaultConfig.success_message]
+        ])
+      });
+    }
+
+    applyConfig(config);
+
+    // ===== PAGE NAVIGATION =====
+    let currentPage = 0;
+    const pages = document.querySelectorAll('.page');
+    const dots = document.querySelectorAll('.nav-dot');
+
+    function goToPage(n) {
+      if (n < 0 || n >= pages.length) return;
+      pages[currentPage].classList.remove('active');
+      dots[currentPage].classList.remove('active');
+      currentPage = n;
+      pages[currentPage].classList.add('active');
+      dots[currentPage].classList.add('active');
+
+      // Trigger fade-in-up elements
+      setTimeout(() => {
+        pages[currentPage].querySelectorAll('.fade-in-up').forEach((el, i) => {
+          setTimeout(() => el.classList.add('visible'), i * 200);
+        });
+      }, 300);
+
+      // Love bar animation on page 2
+      if (n === 2) animateLoveBar();
+    }
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => goToPage(parseInt(dot.dataset.page)));
+    });
+
+    // ===== TYPEWRITER =====
+    const typewriterPhrases = [
+      "Every love story is beautiful...",
+      "But ours is my favorite...",
+      "You are my forever..."
+    ];
+    let phraseIdx = 0, charIdx = 0, isDeleting = false;
+    const twEl = document.getElementById('typewriterText');
+
+    function typewrite() {
+      const phrase = typewriterPhrases[phraseIdx];
+      const speed = config.typewriter_speed || defaultConfig.typewriter_speed;
+      const multiplier = speedMultipliers[speed] || 1;
+      
+      if (!isDeleting) {
+        twEl.textContent = phrase.substring(0, charIdx++);
+        if (charIdx > phrase.length) { isDeleting = true; setTimeout(typewrite, 2000); return; }
+      } else {
+        twEl.textContent = phrase.substring(0, charIdx--);
+        if (charIdx < 0) { isDeleting = false; phraseIdx = (phraseIdx + 1) % typewriterPhrases.length; charIdx = 0; }
+      }
+      setTimeout(typewrite, isDeleting ? 40 / multiplier : 80 / multiplier);
+    }
+    typewrite();
+
+    // ===== FLOATING HEARTS =====
+    function createHeart() {
+      const container = document.getElementById('heartsContainer');
+      const heart = document.createElement('div');
+      heart.className = 'floating-heart';
+      heart.textContent = ['❤️', '💕', '💗', '💖', '✨', '💫'][Math.floor(Math.random() * 6)];
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.bottom = '-20px';
+      
+      const speed = config.heart_speed || defaultConfig.heart_speed;
+      const multiplier = speedMultipliers[speed] || 1;
+      const duration = (4 + Math.random() * 4) / multiplier;
+      
+      heart.style.animationDuration = duration + 's';
+      heart.style.animationDelay = Math.random() * 2 + 's';
+      container.appendChild(heart);
+      setTimeout(() => heart.remove(), 10000);
+    }
+    setInterval(createHeart, 800);
+
+    // ===== COUNTDOWN =====
+    function updateCountdown() {
+      const days = config.days_together || defaultConfig.days_together;
+      document.getElementById('countDays').textContent = days;
+      document.getElementById('countHours').textContent = '0';
+      document.getElementById('countMins').textContent = '0';
+      document.getElementById('countSecs').textContent = '0';
+    }
+    updateCountdown();
+
+    // ===== LOVE BAR =====
+    function animateLoveBar() {
+      let pct = 0;
+      const bar = document.getElementById('loveBar');
+      const txt = document.getElementById('lovePercent');
+      const interval = setInterval(() => {
+        pct += 2;
+        if (pct > 100) { pct = 100; clearInterval(interval); txt.textContent = '∞%'; }
+        else { txt.textContent = pct + '%'; }
+        bar.style.width = pct + '%';
+      }, 30);
+    }
+
+    // ===== DODGE BUTTON =====
+    function dodgeButton() {
+      const btn = document.getElementById('noBtn');
+      const x = (Math.random() - 0.5) * 200;
+      const y = (Math.random() - 0.5) * 150;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    // ===== YES - CELEBRATION =====
+    function sayYes() {
+      // Confetti
+      for (let i = 0; i < 100; i++) {
+        setTimeout(() => createConfetti(), i * 30);
+      }
+      // Show success
+      setTimeout(() => {
+        document.getElementById('successOverlay').classList.add('active');
+      }, 500);
+    }
+
+    function createConfetti() {
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      el.style.left = Math.random() * 100 + '%';
+      el.style.top = '-10px';
+      el.style.background = ['#ff6b9d', '#c084fc', '#60a5fa', '#fbbf24', '#34d399', '#f472b6'][Math.floor(Math.random() * 6)];
+      el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      el.style.width = (5 + Math.random() * 10) + 'px';
+      el.style.height = (5 + Math.random() * 10) + 'px';
+      
+      const speed = config.confetti_speed || defaultConfig.confetti_speed;
+      const multiplier = speedMultipliers[speed] || 1;
+      const duration = (2 + Math.random() * 2) / multiplier;
+      
+      el.style.animationDuration = duration + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }
+
+    // ===== MUSIC (Web Audio API) =====
+    let audioCtx, isPlaying = false;
+    function toggleMusic() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        playRomanticTone();
+        isPlaying = true;
+      } else if (isPlaying) {
+        audioCtx.suspend();
+        isPlaying = false;
+      } else {
+        audioCtx.resume();
+        isPlaying = true;
+      }
+      document.getElementById('musicIcon').setAttribute('data-lucide', isPlaying ? 'volume-2' : 'volume-x');
+      lucide.createIcons();
+    }
+
+    function playRomanticTone() {
+      const notes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63];
+      let time = audioCtx.currentTime;
+      function playSequence() {
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0, time + i * 0.8);
+          gain.gain.linearRampToValueAtTime(0.05, time + i * 0.8 + 0.1);
+          gain.gain.linearRampToValueAtTime(0, time + i * 0.8 + 0.7);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(time + i * 0.8);
+          osc.stop(time + i * 0.8 + 0.8);
+        });
+        time += notes.length * 0.8 + 0.5;
+        setTimeout(playSequence, notes.length * 800 + 500);
+      }
+      playSequence();
+    }
+
+    document.getElementById('musicBtn').addEventListener('click', toggleMusic);
+
+    // Init icons & page animations
+    lucide.createIcons();
+    setTimeout(() => {
+      document.querySelectorAll('#page0 .fade-in-up').forEach((el, i) => {
+        setTimeout(() => el.classList.add('visible'), i * 200);
+      });
+    }, 500);
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a0999d6c2ac9c08b',t:'MTc4MTEwNzQ5OA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
